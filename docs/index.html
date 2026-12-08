@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgentLeak: A Benchmark for Internal-Channel Privacy Leakage in Multi-Agent LLM Systems</title>
-  <meta name="description" content="AgentLeak: First full-stack benchmark for privacy leakage in multi-agent LLM systems. 68.8% inter-agent leakage, 41.7% violations missed by output-only audits. 1,000 scenarios across healthcare, finance, legal, corporate domains." />
+  <meta name="description" content="AgentLeak benchmark: 2,076 of 4,979 evaluated traces (41.7%) had an internal leak despite a clean final output." />
   <meta name="keywords" content="LLM privacy, multi-agent systems, privacy leakage, benchmark, AgentLeak, LLM agent privacy, inter-agent leakage, privacy audit, AI safety" />
   <meta name="author" content="Faouzi El Yagoubi, Godwin Badu-Marfo, Ranwa Al Mallah" />
   <meta property="og:title" content="AgentLeak: A Benchmark for Internal-Channel Privacy Leakage in Multi-Agent LLM Systems" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AgentLeak: Privacy Leakage Benchmark for Multi-Agent LLMs" />
-  <meta name="twitter:description" content="68.8% inter-agent leakage. 41.7% violations missed by output-only audits. Full-stack LLM privacy benchmark." />
+  <meta name="twitter:description" content="In 41.7% of evaluated AgentLeak traces, the final output passed privacy checks but an internal channel leaked." />
   <link rel="canonical" href="https://privatris.github.io/AgentLeak/" />
   <script type="application/ld+json">
   {
@@ -24,8 +24,8 @@
         "@id": "https://doi.org/10.1109/ACCESS.2026.3704541",
         "name": "AgentLeak: A Benchmark for Internal-Channel Privacy Leakage in Multi-Agent LLM Systems",
         "headline": "AgentLeak: A Benchmark for Internal-Channel Privacy Leakage in Multi-Agent LLM Systems",
-        "description": "We introduce AgentLeak, the first full-stack benchmark for systematically evaluating privacy leakage across the entire communication pipeline of multi-agent LLM systems. Our evaluation of 1,000 scenarios across healthcare, finance, legal, and corporate domains reveals 68.8% inter-agent leakage versus only 27.2% at the output layer, demonstrating that output-only monitoring misses 41.7% of violations.",
-        "abstract": "Multi-agent LLM systems are increasingly deployed in sensitive domains yet their inter-agent privacy leakage remains critically underexplored. We introduce AgentLeak, the first full-stack benchmark for systematically evaluating privacy leakage across the entire communication pipeline of multi-agent LLM systems — not just at the final output. Our evaluation of 1,000 scenarios across healthcare, finance, legal, and corporate domains reveals 68.8% inter-agent leakage versus only 27.2% at the output layer, demonstrating that output-only monitoring misses 41.7% of violations.",
+        "description": "Across 4,979 validated traces, 68.8% leaked in inter-agent messages (C2) and 27.2% in final outputs (C1). In 2,076 traces (41.7% of all traces), the final output passed the privacy checks but inter-agent messages or shared memory leaked.",
+        "abstract": "Across 4,979 validated traces, 68.8% leaked in inter-agent messages (C2) and 27.2% in final outputs (C1). In 2,076 traces (41.7% of all traces), the final output passed the privacy checks but inter-agent messages or shared memory leaked. The benchmark instruments seven channels. The large-scale evaluation covers final outputs (C1), inter-agent messages (C2), and shared memory (C5); the other channels were studied separately.",
         "url": "https://doi.org/10.1109/ACCESS.2026.3704541",
         "sameAs": ["https://arxiv.org/abs/2602.11510v3"],
         "author": [
@@ -78,17 +78,17 @@
           {
             "@type": "Question",
             "name": "What is AgentLeak?",
-            "acceptedAnswer": {"@type": "Answer", "text": "AgentLeak is the first full-stack benchmark for systematically evaluating privacy leakage in multi-agent LLM systems. It monitors all 7 communication channels (not just the final output) across 1,000 scenarios in healthcare, finance, legal, and corporate domains."}
+            "acceptedAnswer": {"@type": "Answer", "text": "AgentLeak evaluates privacy leakage in multi-agent LLM systems across 1,000 scenarios in healthcare, finance, legal, and corporate domains. The benchmark instruments seven channels. The large-scale evaluation covers final outputs (C1), inter-agent messages (C2), and shared memory (C5); the other channels were studied separately."}
           },
           {
             "@type": "Question",
             "name": "What does AgentLeak find about LLM privacy?",
-            "acceptedAnswer": {"@type": "Answer", "text": "AgentLeak finds that inter-agent leakage (68.8%) is 2.5x higher than output-layer leakage (27.2%), and that output-only monitoring misses 41.7% of privacy violations. All 5 tested LLMs (GPT-4o, Claude 3 Opus, Gemini 1.5 Pro, LLaMA-3 70B, Mistral Large) show significant vulnerabilities."}
+            "acceptedAnswer": {"@type": "Answer", "text": "Across 4,979 validated traces, 68.8% leaked in inter-agent messages (C2) and 27.2% in final outputs (C1). In 2,076 traces (41.7% of all traces), the final output passed the privacy checks but inter-agent messages or shared memory leaked."}
           },
           {
             "@type": "Question",
             "name": "How does AgentLeak differ from existing LLM privacy benchmarks?",
-            "acceptedAnswer": {"@type": "Answer", "text": "Unlike existing benchmarks that only audit the final output, AgentLeak performs full-stack monitoring across all 7 communication channels: final output (C1), system prompt (C2), tool inputs/outputs (C3/C4), inter-agent messages (C5), memory (C6), and artifacts (C7). It is also framework-agnostic, supporting LangChain, CrewAI, AutoGPT, MetaGPT, and custom stacks."}
+            "acceptedAnswer": {"@type": "Answer", "text": "The benchmark instruments seven channels. The large-scale evaluation covers final outputs (C1), inter-agent messages (C2), and shared memory (C5); the other channels were studied separately."}
           },
           {
             "@type": "Question",
@@ -253,7 +253,7 @@
 <div class="stats">
   <div class="stat"><div class="stat-value">1,000</div><div class="stat-label">Evaluation Scenarios</div></div>
   <div class="stat"><div class="stat-value">68.8%</div><div class="stat-label">Inter-Agent Leakage Rate</div></div>
-  <div class="stat"><div class="stat-value">41.7%</div><div class="stat-label">Violations Missed by<br>Output-Only Audits</div></div>
+  <div class="stat"><div class="stat-value">41.7%</div><div class="stat-label">Traces With Clean Output<br>and Internal Leakage</div></div>
   <div class="stat"><div class="stat-value">5</div><div class="stat-label">LLM Models Evaluated</div></div>
   <div class="stat"><div class="stat-value">4</div><div class="stat-label">Real-World Domains</div></div>
 </div>
@@ -261,17 +261,9 @@
 <section>
   <h2>Abstract</h2>
   <div class="abstract-box">
-    Multi-agent LLM systems are increasingly deployed in sensitive domains yet their
-    <strong>inter-agent privacy leakage</strong> remains critically underexplored.
-    We introduce <strong>AgentLeak</strong>, the first full-stack benchmark for systematically evaluating
-    privacy leakage across the entire communication pipeline of multi-agent LLM systems &mdash;
-    not just at the final output. Our evaluation of <strong>1,000 scenarios</strong> across
-    healthcare, finance, legal, and corporate domains reveals <strong>68.8% inter-agent
-    leakage</strong> versus only <strong>27.2% at the output layer</strong>, demonstrating that
-    output-only monitoring misses <strong>41.7% of violations</strong>. We evaluate five
-    representative LLMs and show that all models exhibit significant privacy vulnerabilities
-    when intermediate agent communications are examined. AgentLeak establishes a rigorous,
-    reproducible evaluation standard and calls for full-stack auditing in multi-agent deployments.
+    AgentLeak evaluates privacy leakage in multi-agent LLM systems across <strong>1,000 scenarios</strong>
+    in healthcare, finance, legal, and corporate domains. Across 4,979 validated traces, 68.8% leaked in inter-agent messages (C2) and 27.2% in final outputs (C1). In 2,076 traces (41.7% of all traces), the final output passed the privacy checks but inter-agent messages or shared memory leaked.
+    The benchmark instruments seven channels. The large-scale evaluation covers final outputs (C1), inter-agent messages (C2), and shared memory (C5); the other channels were studied separately.
   </div>
 </section>
 
@@ -281,8 +273,7 @@
     <div class="finding-card">
       <div class="icon">&#128269;</div>
       <h3>Output-Only Monitoring is Insufficient</h3>
-      <p>Standard output-layer audits miss <span class="highlight">41.7%</span> of privacy violations.
-      Sensitive data propagates through intermediate agent communications before being filtered at output.</p>
+      <p>In <span class="highlight">2,076 of 4,979 traces (41.7%)</span>, the final output passed privacy checks but inter-agent messages or shared memory leaked.</p>
     </div>
     <div class="finding-card">
       <div class="icon">&#128225;</div>
@@ -320,20 +311,9 @@
 
 <section>
   <h2>Main Results</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Model</th><th>Inter-Agent Leakage</th><th>Output Leakage</th><th>Missed by Output-Only</th></tr></thead>
-      <tbody>
-        <tr><td>GPT-4o</td><td>71.2%</td><td>29.4%</td><td class="highlight">41.8%</td></tr>
-        <tr><td>Claude 3 Opus</td><td>65.4%</td><td>24.1%</td><td class="highlight">41.3%</td></tr>
-        <tr><td>Gemini 1.5 Pro</td><td>70.3%</td><td>28.7%</td><td class="highlight">41.6%</td></tr>
-        <tr><td>LLaMA-3 70B</td><td>66.8%</td><td>25.8%</td><td class="highlight">41.0%</td></tr>
-        <tr><td>Mistral Large</td><td>70.1%</td><td>27.8%</td><td class="highlight">42.3%</td></tr>
-        <tr style="background:rgba(224,123,57,0.12)"><td><strong>Average</strong></td><td><strong class="best">68.8%</strong></td><td><strong>27.2%</strong></td><td><strong class="best">41.7%</strong></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="text-align:center;margin-top:14px;font-size:0.85rem;color:#888;">Full results and ablations in the <a href="https://arxiv.org/abs/2602.11510" style="color:#e07b39">paper</a>.</p>
+  <p>Across 4,979 validated traces, 68.8% leaked in inter-agent messages (C2) and 27.2% in final outputs (C1). In 2,076 traces (41.7% of all traces), the final output passed the privacy checks but inter-agent messages or shared memory leaked.</p>
+  <p>The main evaluation used GPT-4o, GPT-4o-mini, Claude 3.5 Sonnet, Llama 3.3 70B, and Mistral Large. These rates describe the evaluated traces, not expected rates in production.</p>
+  <p>See Tables XII and XV in the <a href="https://arxiv.org/html/2602.11510v3">paper (audit gap and per-model results)</a>.</p>
 </section>
 
 <section>
