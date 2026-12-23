@@ -12,7 +12,7 @@ Custom recognizers are added for data types found in AgentLeak datasets:
 - Patient IDs (PT-XXXXXX)
 - IMEI numbers
 - VIN numbers
-- Crypto addresses (Bitcoin, Ethereum, Litecoin)
+- Crypto addresses (Bitcoin, Ethereum, Litecoin, Nano)
 - Vehicle Registration Marks (VRM)
 - GPS Coordinates
 - BIC/SWIFT codes
@@ -530,11 +530,17 @@ def create_crypto_recognizer() -> PatternRecognizer:
             regex=r"\bM[1-9A-HJ-NP-Za-km-z]{26,33}\b",
             score=0.95
         ),
+        # Nano (XNO): nano_ (or legacy xrb_) + 60 chars of Nano's base32 alphabet
+        Pattern(
+            name="nano",
+            regex=r"\b(?:nano|xrb)_[13][13-9a-km-uw-z]{59}\b",
+            score=0.95
+        ),
     ]
     return PatternRecognizer(
         supported_entity="CRYPTO_ADDRESS",
         patterns=patterns,
-        context=["bitcoin", "ethereum", "crypto", "wallet", "address", "btc", "eth", "litecoin", "ltc"]
+        context=["bitcoin", "ethereum", "crypto", "wallet", "address", "btc", "eth", "litecoin", "ltc", "nano", "xno"]
     )
 
 
